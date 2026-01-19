@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package lms;
+
+service LMS {
+    rpc login(LoginRequest) returns (LoginResponse);
+    rpc logout(LogoutRequest) returns (StatusResponse);
+    rpc post(PostRequest) returns (StatusResponse);
+    rpc get(GetRequest) returns (GetResponse);
+    rpc getLLMAnswer(LLMRequest) returns (LLMResponse);
+}
+
+message LoginRequest {
+    string username = 1;
+    string password = 2;
+}
+
+message LoginResponse {
+    string status = 1;
+    string token = 2;
+}
+
+message LogoutRequest {
+    string token = 1;
+}
+
+message StatusResponse {
+    string status = 1;
+}
+
+message PostRequest {
+    string token = 1;
+    string type = 2; // 'assignment' or 'course_material'
+    bytes data = 3;  // PDF data
+}
+
+message GetRequest {
+    string token = 1;
+    string type = 2; // 'course_material' or 'assignment'
+    string student_id = 3;  // Optional for retrieving specific student's assignments
+}
+
+message GetResponse {
+    string status = 1;
+    repeated DataItem items = 2;
+}
+
+message DataItem {
+    string id = 1;
+    bytes data = 2;
+}
+
+message LLMRequest {
+    string token = 1;
+    string query = 2;
+    string context = 3;
+}
+
+message LLMResponse {
+    string status = 1;
+    string answer = 2;
+}
